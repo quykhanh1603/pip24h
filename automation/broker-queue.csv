@@ -286,16 +286,16 @@ benchmark.bg,,benchmark,done,2026-11-28,
 https://www.cornertrader.ch/,,cornertrader,skipped,2026-11-28,"insufficient verifiable data: no minimum deposit, platform or leverage details found; FINMA entity (Cornèr Banca SA) name differs from site's Cornèr Bank Ltd"
 https://thebcr.com/,,thebcr,done,2026-11-28,
 https://alramz.ae,,alramz,skipped,2026-11-28,"insufficient verifiable data: homepage lacks regulator, licence and trading-condition details"
-https://fx2funding.com,,fx2funding,pending,,
-https://www.tdmarkets.com/,,tdmarkets,pending,,
-https://fxglory.com/,,fxglory,pending,,
-https://www.wrpro.com/,,wrpro,pending,,
-https://fxbackoffice.com/,,fxbackoffice,pending,,
-https://varianse.com/,,varianse,pending,,
-https://fundingdynasty.com,,fundingdynasty,pending,,
-https://www.beemarkets.com/,,beemarkets,pending,,
-https://www.kwakolmarkets.com/,,kwakolmarkets,pending,,
-https://www.javafx.co.id/,,javafx,pending,,
+https://fx2funding.com,,fx2funding,skipped,2026-11-29,"not a retail broker: prop firm (evaluation challenges, simulated funded accounts)"
+https://www.tdmarkets.com/,,tdmarkets,skipped,2026-11-29,insufficient verifiable data: homepage blocked fetching; FSCA licence not confirmed on register; FCA/CNMV warnings found for related names/domains
+https://fxglory.com/,,fxglory,skipped,2026-11-29,"insufficient verifiable data: no regulator or licence stated or found; min deposit, spread figures and founding year missing"
+https://www.wrpro.com/,,wrpro,skipped,2026-11-29,"insufficient verifiable data: FSCA 53058 and Mauritius FSC GB22201139 could not be confirmed on registers; Cyprus warning reported for domain; min deposit, spread, founding year missing"
+https://fxbackoffice.com/,,fxbackoffice,skipped,2026-11-29,not a retail broker: CRM/back-office software vendor for brokers
+https://varianse.com/,,varianse,skipped,2026-11-29,insufficient verifiable data: site blocks fetching and no independent sources confirmed licence or trading terms
+https://fundingdynasty.com,,fundingdynasty,skipped,2026-11-29,"not a retail broker: prop firm (evaluation challenges, simulated funded accounts)"
+https://www.beemarkets.com/,,beemarkets,skipped,2026-11-29,"insufficient verifiable data: licences (Anjouan L15864/BC, ASIC AFSL 505077) not confirmed on registers; min deposit, leverage, founding year missing"
+https://www.kwakolmarkets.com/,,kwakolmarkets,skipped,2026-11-29,insufficient verifiable data: site blocks fetching and no independent sources confirmed licence or trading terms
+https://www.javafx.co.id/,,javafx,done,2026-11-29,
 https://www.societegenerale.asia/,,societegenerale,pending,,
 https://www.videforex.com,,videforex,pending,,
 https://euroamerica.cl,,euroamerica,pending,,
