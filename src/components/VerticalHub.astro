@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { BRAND, LOCALES, type Locale, type Vertical } from '../config/site';
+import { t } from '../i18n';
+import { alternates, localePath } from '../lib/seo';
+import { hubBrokers } from '../lib/catalog';
+import { hubIsIndexable } from '../lib/rules';
+
+/** Hub page of one market (stocks, crypto or forex) in one language. */
+interface Props {
+  lang: Locale;
+  vertical: Vertical;
+}
+
+const { lang, vertical } = Astro.props;
+const brokers = await hubBrokers(lang, vertical);
+const rest = `${vertical}/`;
+---
+
+<Base
+  lang={lang}
+  title={`${t(lang, `vertical.${vertical}.title`)} | ${BRAND}`}
+  description={t(lang, `vertical.${vertical}.description`)}
+  path={localePath(lang, rest)}
+  alternates={alternates(rest, LOCALES)}
+  noindex={!hubIsIndexable(brokers.length)}
+>
+  <h1>{t(lang, `vertical.${vertical}.title`)}</h1>
+  {
+    brokers.length === 0 ? (
+      <p>{t(lang, 'vertical.empty')}</p>
+    ) : (
+      <ul>
+        {brokers.map((b) => (
+          <li>
+            <a href={`/${lang}/reviews/${b.id}/`}>{b.data.name}</a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</Base>

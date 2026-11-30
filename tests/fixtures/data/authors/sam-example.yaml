@@ -1,0 +1,6 @@
+# Fictional person for template tests.
+name: Sam Example (fictional)
+role: Fact-checker
+bio: Fictional fact-checker used only to test how the site shows the person who checked a review.
+expertise: [regulation]
+languages: [en]

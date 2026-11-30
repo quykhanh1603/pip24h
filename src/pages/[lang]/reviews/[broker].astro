@@ -1,0 +1,153 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import PartnerCta from '../../../components/PartnerCta.astro';
+import { BRAND, type Locale } from '../../../config/site';
+import { isLocale, t } from '../../../i18n';
+import { absoluteUrl, alternates, localePath } from '../../../lib/seo';
+import { canIndex, isoDay, requiresNativeReviewer, splitId } from '../../../lib/rules';
+
+export async function getStaticPaths() {
+  const reviews = await getCollection('reviews');
+  return reviews
+    .filter((r) => isLocale(splitId(r.id).lang))
+    .map((r) => {
+      const { lang, slug } = splitId(r.id);
+      return { params: { lang, broker: slug }, props: { review: r } };
+    });
+}
+
+const { review } = Astro.props;
+const lang = Astro.params.lang as Locale;
+const slug = Astro.params.broker as string;
+const fail = (problem: string): never => {
+  throw new Error(`Review ${review.id}: ${problem}`);
+};
+
+// Every check below stops the build: a review that cannot show its evidence is not published.
+if (review.data.broker !== slug) fail(`file name must be the broker id "${review.data.broker}"`);
+const broker = (await getEntry('brokers', review.data.broker)) ?? fail(`broker "${review.data.broker}" not found`);
+const author = (await getEntry('authors', review.data.author)) ?? fail(`author "${review.data.author}" not found`);
+const reviewer = (await getEntry('authors', review.data.reviewer)) ?? fail(`reviewer "${review.data.reviewer}" not found`);
+const nativeReviewer = review.data.nativeReviewer ? await getEntry('authors', review.data.nativeReviewer) : undefined;
+if (requiresNativeReviewer(lang) && !nativeReviewer) fail('a translated review needs a native reviewer');
+
+const regulators = await getCollection('regulators');
+const licences = broker.data.entities.map((e) => ({
+  ...e,
+  regulator: regulators.find((r) => r.id === e.regulator) ?? fail(`regulator "${e.regulator}" not found`),
+}));
+
+const available = (await getCollection('reviews', (r) => splitId(r.id).slug === slug))
+  .map((r) => splitId(r.id).lang)
+  .filter(isLocale);
+const rest = `reviews/${slug}/`;
+const path = localePath(lang, rest);
+const { Content } = await render(review);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: review.data.title,
+    description: review.data.description,
+    inLanguage: lang,
+    datePublished: isoDay(review.data.publishedAt),
+    dateModified: isoDay(review.data.updatedAt),
+    author: { '@type': 'Person', name: author.data.name },
+    publisher: { '@type': 'Organization', name: BRAND, url: absoluteUrl('') },
+    mainEntityOfPage: absoluteUrl(path),
+  },
+];
+---
+
+<Base
+  lang={lang}
+  title={review.data.title}
+  description={review.data.description}
+  path={path}
+  alternates={alternates(rest, available)}
+  jsonLd={jsonLd}
+  noindex={!canIndex()}
+>
+  <article data-review data-author={author.id} data-reviewer={reviewer.id}>
+    <h1>{review.data.title}</h1>
+    <p>
+      {t(lang, 'review.by')} {author.data.name} · {t(lang, 'review.checkedBy')} {reviewer.data.name}
+      {nativeReviewer && <span> · {t(lang, 'review.languageBy')} {nativeReviewer.data.name}</span>}
+      · {t(lang, 'review.updated')} <time datetime={isoDay(review.data.updatedAt)}>{isoDay(review.data.updatedAt)}</time>
+    </p>
+
+    {broker.data.verticals.map((v) => <PartnerCta lang={lang} vertical={v} broker={broker.id} brokerName={broker.data.name} />)}
+
+    <section>
+      <h2>{t(lang, 'review.licences')}</h2>
+      {
+        licences.length === 0 ? (
+          <p>{t(lang, 'review.licence.none')}</p>
+        ) : (
+          <table>
+            <thead>
+              <tr>
+                <th>{t(lang, 'review.licence.entity')}</th>
+                <th>{t(lang, 'review.licence.regulator')}</th>
+                <th>{t(lang, 'review.licence.number')}</th>
+                <th>{t(lang, 'review.licence.serves')}</th>
+                <th>{t(lang, 'review.licence.verified')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {licences.map((l) => (
+                <tr>
+                  <td>{l.legalName}</td>
+                  <td>
+                    <a href={l.regulator.data.website}>{l.regulator.data.shortName}</a>
+                  </td>
+                  <td>
+                    <a href={l.registerUrl}>{l.licenseNumber}</a>
+                  </td>
+                  <td>{l.servesCountries.join(', ')}</td>
+                  <td>
+                    <time datetime={isoDay(l.verifiedAt)}>{isoDay(l.verifiedAt)}</time>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )
+      }
+    </section>
+
+    <section>
+      <h2>{t(lang, 'review.test')}</h2>
+      {
+        review.data.testLog.length === 0 ? (
+          <p>{t(lang, 'review.notTested')}</p>
+        ) : (
+          <table>
+            <thead>
+              <tr>
+                <th>{t(lang, 'review.test.date')}</th>
+                <th>{t(lang, 'review.test.step')}</th>
+                <th>{t(lang, 'review.test.note')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {review.data.testLog.map((s) => (
+                <tr>
+                  <td>
+                    <time datetime={isoDay(s.date)}>{isoDay(s.date)}</time>
+                  </td>
+                  <td>{t(lang, `step.${s.step}`)}</td>
+                  <td>{s.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )
+      }
+    </section>
+
+    <Content />
+  </article>
+</Base>

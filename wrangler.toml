@@ -1,0 +1,12 @@
+name = "broker-review-site"
+main = "worker/index.ts"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+html_handling = "force-trailing-slash"
+not_found_handling = "404-page"
+# The Worker must see every HTML page (to fill partner-button slots) and every /go/ link.
+# Built files under /_astro/ (CSS, JS, images) skip the Worker.
+run_worker_first = ["/*", "!/_astro/*"]

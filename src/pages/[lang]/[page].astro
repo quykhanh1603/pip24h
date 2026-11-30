@@ -1,0 +1,42 @@
+---
+// Trust pages (about, how we make money, editorial policy, corrections, contact).
+// The methodology page has its own route because it also renders the weights table.
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { type Locale } from '../../config/site';
+import { isLocale, t } from '../../i18n';
+import { alternates, localePath } from '../../lib/seo';
+import { pageIsIndexable, splitId } from '../../lib/rules';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages
+    .filter((p) => isLocale(splitId(p.id).lang) && splitId(p.id).slug !== 'methodology')
+    .map((p) => ({ params: { lang: splitId(p.id).lang, page: splitId(p.id).slug }, props: { entry: p, all: pages } }));
+}
+
+const { entry, all } = Astro.props;
+const lang = Astro.params.lang as Locale;
+const slug = Astro.params.page as string;
+const available = all
+  .filter((p) => splitId(p.id).slug === slug)
+  .map((p) => splitId(p.id).lang)
+  .filter(isLocale);
+const rest = `${slug}/`;
+const { Content } = await render(entry);
+---
+
+<Base
+  lang={lang}
+  title={entry.data.title}
+  description={entry.data.description}
+  path={localePath(lang, rest)}
+  alternates={alternates(rest, available)}
+  noindex={!pageIsIndexable(entry.data.draft)}
+>
+  <article>
+    <h1>{entry.data.title}</h1>
+    {entry.data.draft && <p data-draft>{t(lang, 'draft.notice')}</p>}
+    <Content />
+  </article>
+</Base>

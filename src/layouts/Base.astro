@@ -1,0 +1,77 @@
+---
+import SeoHead from '../components/SeoHead.astro';
+import { t } from '../i18n';
+import { BRAND, LANGUAGE_NAMES, LEGAL_ENTITY, TRUST_PAGES, VERTICALS, type Locale } from '../config/site';
+import type { Alternate } from '../lib/seo';
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  path: string;
+  alternates: Alternate[];
+  jsonLd?: object[];
+  noindex?: boolean;
+}
+
+const { lang, title, description, path, alternates, jsonLd = [], noindex = false } = Astro.props;
+const languageLinks = alternates.filter((a) => a.hreflang !== 'x-default');
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SeoHead title={title} description={description} path={path} alternates={alternates} jsonLd={jsonLd} noindex={noindex} />
+    <style is:global>
+      :root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.6; }
+      body { margin: 0 auto; max-width: 72rem; padding: 0 1rem; }
+      header, footer { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; padding: 1rem 0; }
+      footer { flex-direction: column; align-items: flex-start; border-top: 1px solid #8884; font-size: 0.9rem; }
+      nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+      table { border-collapse: collapse; }
+      th, td { text-align: left; padding: 0.25rem 0.75rem 0.25rem 0; vertical-align: top; }
+      .brand { font-weight: 700; }
+      .cta { margin: 1rem 0; padding: 0.75rem 1rem; border: 1px solid #8886; border-radius: 0.5rem; }
+      [data-draft] { outline: 2px dashed #c80; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href={`/${lang}/`}>{BRAND}</a>
+      <nav>
+        {VERTICALS.map((v) => <a href={`/${lang}/${v}/`}>{t(lang, `nav.${v}`)}</a>)}
+        <a href={`/${lang}/methodology/`}>{t(lang, 'nav.methodology')}</a>
+      </nav>
+      {
+        languageLinks.length > 1 && (
+          <nav aria-label={t(lang, 'nav.language')}>
+            {languageLinks.map((a) => (
+              <a href={a.href} hreflang={a.hreflang} lang={a.hreflang}>
+                {LANGUAGE_NAMES[a.hreflang as Locale]}
+              </a>
+            ))}
+          </nav>
+        )
+      }
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <p>{t(lang, 'footer.disclosure')}</p>
+      <p>{t(lang, 'footer.risk')}</p>
+      <nav>{TRUST_PAGES.map((p) => <a href={`/${lang}/${p}/`}>{t(lang, `trust.${p}`)}</a>)}</nav>
+      {
+        LEGAL_ENTITY ? (
+          <p>
+            {LEGAL_ENTITY.name} · {LEGAL_ENTITY.registration} · {LEGAL_ENTITY.country}
+          </p>
+        ) : (
+          <p data-draft>{t(lang, 'footer.entityPending')}</p>
+        )
+      }
+    </footer>
+  </body>
+</html>

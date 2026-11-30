@@ -1,0 +1,6 @@
+# Fictional person for template tests.
+name: Alex Example (fictional)
+role: Broker analyst
+bio: Fictional author used only to test how the site shows the person who wrote a review.
+expertise: [forex, stocks]
+languages: [en]

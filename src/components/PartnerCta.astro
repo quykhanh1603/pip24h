@@ -1,0 +1,33 @@
+---
+import { t } from '../i18n';
+import type { Locale, Vertical } from '../config/site';
+
+/**
+ * A partner-button slot. The static HTML never contains a partner link:
+ * it always shows the "not available" text. At request time the Worker
+ * (worker/index.ts) replaces the inside with a /go/ link, and only when the
+ * compliance matrix allows this country, market and broker. If the Worker
+ * is not running, the slot stays closed.
+ */
+interface Props {
+  lang: Locale;
+  vertical: Vertical;
+  broker: string;
+  brokerName: string;
+}
+
+const { lang, vertical, broker, brokerName } = Astro.props;
+const label = t(lang, 'cta.visit', { broker: brokerName, market: t(lang, `nav.${vertical}`) });
+---
+
+<div
+  class="cta"
+  data-cta
+  data-lang={lang}
+  data-vertical={vertical}
+  data-broker={broker}
+  data-label={label}
+  data-disclosure={t(lang, 'cta.disclosure')}
+>
+  <p class="cta-closed">{t(lang, 'cta.unavailable')}</p>
+</div>

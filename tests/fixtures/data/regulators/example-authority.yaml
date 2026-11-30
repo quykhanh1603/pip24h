@@ -1,0 +1,6 @@
+# Fictional regulator for template tests. ZZ is a user-assigned code, not a real country.
+name: Example Regulatory Authority (fictional)
+shortName: ERA
+country: ZZ
+website: https://example.org/
+registerUrl: https://example.org/register/

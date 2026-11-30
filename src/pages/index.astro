@@ -1,0 +1,45 @@
+---
+// Root page: the language chooser. It is the hreflang x-default for every home page,
+// and it never redirects by IP or browser language (Google's advice for multilingual sites).
+import SeoHead from '../components/SeoHead.astro';
+import { BRAND, LANGUAGE_NAMES, LOCALES, SOURCE_LOCALE } from '../config/site';
+import { t } from '../i18n';
+import { absoluteUrl, alternates } from '../lib/seo';
+import { canIndex } from '../lib/rules';
+
+const lang = SOURCE_LOCALE;
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'Organization', name: BRAND, url: absoluteUrl('') }];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SeoHead
+      title={t(lang, 'root.title')}
+      description={t(lang, 'root.description')}
+      path=""
+      alternates={alternates('', LOCALES)}
+      jsonLd={jsonLd}
+      noindex={!canIndex()}
+    />
+  </head>
+  <body>
+    <main>
+      <h1>{BRAND}</h1>
+      <p>{t(lang, 'lang.choose')}</p>
+      <ul>
+        {
+          LOCALES.map((l) => (
+            <li>
+              <a href={`/${l}/`} hreflang={l} lang={l}>
+                {LANGUAGE_NAMES[l]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </main>
+  </body>
+</html>

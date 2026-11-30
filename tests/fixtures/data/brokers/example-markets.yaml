@@ -1,0 +1,17 @@
+# Fictional broker for template tests. It describes no real company.
+name: Example Markets (fictional)
+website: https://example.com/
+verticals: [forex, stocks]
+status: active
+entities:
+  - id: example-markets-zz
+    legalName: Example Markets Ltd (fictional)
+    regulator: example-authority
+    licenseNumber: EX-0001
+    registerUrl: https://example.org/register/EX-0001
+    servesCountries: [ZZ]
+    verifiedAt: 2026-11-30
+    verifiedBy: sam-example
+sources:
+  - url: https://example.org/register/EX-0001
+    accessedAt: 2026-11-30
