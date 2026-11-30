@@ -11,6 +11,10 @@ Newest last. Each entry: what was decided, who decided, why, and whether it can 
 | 2026-11-30 | New brand name chosen; it is not written in this public repository until its domain is registered | Claude (SEO lead), delegated by the owner | An unregistered name in public code can be registered by someone else | Yes |
 | 2026-11-30 | Launch in English only; add a language only after it passes the 4 criteria | Claude | Google treats low-value mass translation as spam | Yes |
 | 2026-11-30 | Claude works unattended on `rebuild` inside the limits of `docs/OPERATIONS.md` | Owner | Owner asked for full automation | Yes |
+| 2026-12-01 | The old site's daily scheduled task is switched off | Owner | It added mass self-written profiles to a site that is being closed | Yes |
+| 2026-12-01 | The owner runs the site under their own name for now. A company comes before the first partner button, the first contract with a contributor, or the first revenue | Owner; the trigger was proposed by Claude | Speed in the foundation phase | Yes |
+| 2026-12-01 | The code moves to a new private repository once the owner has created it. This repository then becomes private, and is archived after the old site is closed | Claude | This repository is public and carries the old brand's name | Yes |
+| 2026-12-01 | The old site is closed with a "410 Gone" build, prepared in a chat session on the owner's command. No domain-wide redirect to the new site | Claude | The old site's thin content must not follow the project to the new domain | Yes |
 
 ## Technical
 
@@ -23,6 +27,8 @@ Newest last. Each entry: what was decided, who decided, why, and whether it can 
 - **ADR-007 Methodology weights live in code** (`src/config/scoring.ts`) and the methodology page renders them, so the published weights are the ones used.
 - **ADR-008 Indexing closed by default.** While `"launched"` is `false`, every page is noindex and the sitemap is empty, so staging and preview builds cannot be indexed.
 - **ADR-009 Brand, domain and launch state in `site.config.json`.** The build, the Worker, the tests and the post-build script read the same file; text uses the `{brand}` variable.
+- **ADR-010 Staging and production on Cloudflare Workers Builds.** A push to the main branch builds and deploys the Worker; other branches upload preview versions. Before launch, Cloudflare Access locks every address of the Worker. On launch day the owner narrows the lock to previews and attaches the domain.
+- **ADR-011 As few services as possible.** Cloudflare (registrar, DNS, Workers with static assets, Access, Email Routing, Web Analytics, Crawler Hints) and GitHub (private repository, Actions). Outside hosting: Google Search Console, Bing Webmaster Tools and one keyword tool. No CMS, database or third-party analytics until a real need appears.
 
 ## Open
 

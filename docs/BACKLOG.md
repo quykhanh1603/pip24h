@@ -101,8 +101,9 @@ Status values: `todo`, `doing`, `done`, `blocked` (say what unblocks it).
 
 - Status: todo
 - Depends on: T-012
-- Do: write `docs/deploy.md` in Vietnamese: the exact steps for the owner to connect Cloudflare to the `rebuild` branch and get a staging address, and how to check that staging is noindex. Add the steps to `docs/OWNER-TODO.md`.
-- Done when: the guide exists and every step names the screen and the button.
+- Why: the owner decided on 2026-12-01 to host on Cloudflare Workers Builds from the site's own private repository, with staging locked by Cloudflare Access (ADR-010).
+- Do: write `docs/deploy.md` in Vietnamese for staging on Workers Builds: the Worker name, which must match `name` in `wrangler.toml`; the build command (`npm run build`); the deploy command (`npx wrangler deploy`); how the owner locks every address of the Worker with Cloudflare Access before launch; and how to check that staging is both locked and noindex. Open Cloudflare's current documentation in the session and name the screen and the button for every step. The owner's runbook (tab "Cẩm nang từ số 0" of the project plan, section D) already lists the owner's clicks: keep the two consistent and put only repository-specific values here.
+- Done when: the guide exists, every step names the screen and the button, and `docs/OWNER-TODO.md` points to it.
 
 ## T-014 Legal desk research, batch 4: United Arab Emirates, Saudi Arabia, Türkiye, South Africa, Nigeria, Kenya, Egypt
 
@@ -157,3 +158,11 @@ Status values: `todo`, `doing`, `done`, `blocked` (say what unblocks it).
 - Depends on: T-009
 - Do: read the old broker profiles on `master` with `git show`, as leads only. List entity and licence claims worth checking under the new schema in `docs/data-notes/old-site-leads.md`. Never copy text from the old site.
 - Done when: the list exists.
+
+## T-022 Launch readiness: one public address
+
+- Status: todo
+- Depends on: T-012
+- Why: from launch day the site must answer on exactly one public host. A second public copy (the `www` host, or the production `workers.dev` address) splits ranking signals and confuses readers.
+- Do: in the Worker, when `"launched"` is `true`, answer a request on any other custom host (for example the `www` host) with a 301 to the same path on the host of `url` in `site.config.json`. Leave `*.workers.dev` hosts alone: they are preview addresses behind Cloudflare Access. Add tests for both cases and for `"launched": false` (no redirect). From Cloudflare's current documentation, opened in the session, work out how `workers_dev` and `preview_urls` in `wrangler.toml` must be set on launch day so that the production `workers.dev` address is off while preview URLs keep working, and write that launch-day change into `docs/deploy.md`. Do not change `"launched"`, `brand` or `url`.
+- Done when: `npm run check` passes with the new tests and `docs/deploy.md` lists the launch-day configuration change.
