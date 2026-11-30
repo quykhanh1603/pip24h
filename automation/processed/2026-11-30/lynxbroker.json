@@ -1,0 +1,54 @@
+{
+	"slug": "lynxbroker",
+	"queueUrl": "https://www.lynxbroker.com/",
+	"status": "ok",
+	"name": "LYNX Broker",
+	"website": "https://www.lynxbroker.com/",
+	"logo": "",
+	"assetType": "both",
+	"rating": 3.0,
+	"foundedYear": 2006,
+	"minDeposit": "No minimum to open an account (€3,000 recommended by the broker)",
+	"instantWithdrawal": false,
+	"platforms": ["LYNX+", "Trader Workstation (TWS)", "LYNX Trading App"],
+	"licenses": [
+		{ "regulator": "afm", "text": "AFM (Netherlands)", "number": "14001556", "entity": "LYNX B.V.", "status": "unverified" }
+	],
+	"sources": [
+		"https://www.lynxbroker.com/",
+		"https://www.lynxbroker.com/service/products-and-regulations/regulations/",
+		"https://www.afm.nl/en/sector/actueel/2026/mrt/mr-boete-lynx",
+		"https://www.fsma.be/en/party/lynx-bv"
+	],
+	"en": {
+		"summary": "LYNX is an Amsterdam-based execution-only online broker, active since 2006, giving access to worldwide stock and derivatives markets through Interactive Brokers technology.",
+		"pros": [
+			"Operated by LYNX B.V., an AFM-supervised Dutch investment firm that has been active since 2006",
+			"No minimum deposit is required to open a custody account",
+			"Offers the professional Trader Workstation alongside the LYNX+ web platform and a mobile app",
+			"Published example stock commissions, e.g. 0.14% (min. €5.80) for German stocks and US$0.01 per share (min. US$5) for US stocks"
+		],
+		"cons": [
+			"The AFM fined LYNX €300,000 in April 2025 for repeated breaches of advertising rules (risk warnings too small and low-contrast); the AFM press release says the outcome of any objection is not stated",
+			"The broker itself recommends depositing at least €3,000 to trade economically",
+			"CFD trading is complex and high risk; third-party reviews describe CFD costs as high and disagree on leverage limits"
+		],
+		"body": "## Regulation and safety\n\nLYNX B.V. is based at Herengracht 527 in Amsterdam. AFM publications describe it as an investment firm for execution-only retail investors, licensed by the Dutch Authority for the Financial Markets (AFM) since 28 December 2006 (licence number 14001556 as cited in AFM material). The licence was not confirmed on the AFM register page itself during this review, so it is shown as unverified. The Belgian FSMA lists LYNX B.V. as an EEA investment firm providing services in Belgium on a freedom-to-provide-services basis since 2007.\n\nIn April 2025 the AFM imposed a €300,000 fine on LYNX for repeatedly breaching advertising rules between December 2023 and March 2024; the regulator's March 2026 release says earlier warnings had not had the desired effect. The fine concerned how risk warnings were displayed, not client funds.\n\n## Trading conditions\n\nLYNX describes itself as serving investors worldwide, with access to stocks, bonds, options and other markets. There is no minimum deposit to open a custody account, although the broker recommends at least €3,000. Its German site lists example stock commissions of 0.14% of trade value (minimum €5.80) for German shares and US$0.01 per share (minimum US$5) for US shares. Leverage and CFD pricing figures were not available from official pages and are omitted here.\n\n## Platforms\n\nClients can use LYNX+ (web), the Interactive Brokers-based Trader Workstation with tools such as OptionTrader, ChartTrader and Bond Scanner, and a mobile trading app. LYNX names Interactive Brokers as its partner for LEI and delegated EMIR reporting.\n\n## Who is it for?\n\nLYNX suits self-directed investors in Europe who want a broad multi-market stock and derivatives offer and are comfortable with an execution-only service. Anyone considering CFDs should note the high risk of rapid losses.\n\n*Trading involves risk. Information is based on public sources and may change; verify current terms with the broker.*"
+	},
+	"ja": {
+		"summary": "LYNXはアムステルダムに拠点を置く2006年からのエクゼキューション・オンリー型オンライン証券会社で、Interactive Brokersの技術を用いて世界の株式・デリバティブ市場にアクセスできます。",
+		"minDeposit": "口座開設の最低入金額なし（同社は3,000ユーロ以上を推奨）",
+		"pros": [
+			"オランダAFMの監督下にある投資会社LYNX B.V.が2006年から運営",
+			"カストディ口座の開設に最低入金額は不要",
+			"プロ向けのTrader Workstation、ウェブ版LYNX+、モバイルアプリを利用可能",
+			"株式手数料の例を公開（ドイツ株0.14%・最低5.80ユーロ、米国株1株0.01米ドル・最低5米ドル）"
+		],
+		"cons": [
+			"2025年4月、広告規則（リスク警告の文字が小さく視認性が低い）への繰り返しの違反でAFMから30万ユーロの制裁金を科された。異議申立ての結果は確認できていない",
+			"同社自身が効率的な取引には3,000ユーロ以上の入金を推奨",
+			"CFDは複雑で損失リスクが高く、第三者のレビューではCFDコストが高めでレバレッジ上限の記述も一致しない"
+		],
+		"body": "## 規制と安全性\n\nLYNX B.V.はアムステルダム（Herengracht 527）に所在します。AFMの公表資料では、エクゼキューション・オンリーの個人投資家向け投資会社として2006年12月28日からAFMの認可を受けているとされています（AFM資料に記載の認可番号14001556）。ただしAFMの登録簿ページ自体での確認はできなかったため、「未確認」と表示しています。ベルギーのFSMAも、LYNX B.V.をEEA投資会社としてサービス提供の自由に基づき2007年から登録しています。\n\n2025年4月、AFMは2023年12月〜2024年3月の広告規則違反（リスク警告の表示方法）を理由にLYNXへ30万ユーロの制裁金を科しました。2026年3月のAFM発表によれば、過去の警告は十分な効果がありませんでした。これは顧客資産ではなく広告表示に関するものです。\n\n## 取引条件\n\nLYNXは世界の投資家向けに株式、債券、オプションなどの市場へのアクセスを提供しています。口座開設の最低入金額はありませんが、同社は3,000ユーロ以上を推奨しています。ドイツ語サイトの手数料例は、ドイツ株が取引額の0.14%（最低5.80ユーロ）、米国株が1株0.01米ドル（最低5米ドル）です。レバレッジやCFDの価格設定は公式ページで確認できなかったため記載していません。\n\n## 取引プラットフォーム\n\nウェブ版のLYNX+、OptionTraderやChartTraderなどを備えたInteractive BrokersベースのTrader Workstation、モバイルアプリを利用できます。\n\n## どんな人に向いているか\n\n複数市場の株式・デリバティブに投資したい自己判断型の欧州の投資家に向いています。CFDは短期間で大きな損失が出る可能性があるためご注意ください。\n\n*取引にはリスクが伴います。本情報は公開情報に基づき、変更される場合があります。*"
+	}
+}

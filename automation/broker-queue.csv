@@ -296,16 +296,16 @@ https://fundingdynasty.com,,fundingdynasty,skipped,2026-11-29,"not a retail brok
 https://www.beemarkets.com/,,beemarkets,skipped,2026-11-29,"insufficient verifiable data: licences (Anjouan L15864/BC, ASIC AFSL 505077) not confirmed on registers; min deposit, leverage, founding year missing"
 https://www.kwakolmarkets.com/,,kwakolmarkets,skipped,2026-11-29,insufficient verifiable data: site blocks fetching and no independent sources confirmed licence or trading terms
 https://www.javafx.co.id/,,javafx,done,2026-11-29,
-https://www.societegenerale.asia/,,societegenerale,pending,,
-https://www.videforex.com,,videforex,pending,,
-https://euroamerica.cl,,euroamerica,pending,,
-https://vetiva.com,,vetiva,pending,,
-https://aimsfx.com/,,aimsfx,pending,,
-https://pemaxx.com/,,pemaxx,pending,,
-https://www.ftm.by/,,ftm,pending,,
-https://kfhcapital.com.kw,,kfhcapital,pending,,
-https://www.lynxbroker.com/,,lynxbroker,pending,,
-https://chaka.com,,chaka,pending,,
+https://www.societegenerale.asia/,,societegenerale,skipped,2026-11-30,"not a retail forex/CFD broker (bank); site blocks fetching, no verifiable data"
+https://www.videforex.com,,videforex,skipped,2026-11-30,insufficient verifiable data: no valid licence found; third-party sources report warnings and offshore registration; domain moved
+https://euroamerica.cl,,euroamerica,skipped,2026-11-30,not a retail broker (insurer)
+https://vetiva.com,,vetiva,skipped,2026-11-30,"insufficient verifiable data: Nigerian securities group, no forex/CFD offer, no licence numbers or trading specs"
+https://aimsfx.com/,,aimsfx,skipped,2026-11-30,insufficient verifiable data: site blocks fetching; Labuan licence not confirmed on register; only aggregator sources
+https://pemaxx.com/,,pemaxx,skipped,2026-11-30,"insufficient verifiable data: no regulator or licence named; no spreads, leverage or deposit"
+https://www.ftm.by/,,ftm,skipped,2026-11-30,insufficient verifiable data: site returned only a verification page
+https://kfhcapital.com.kw,,kfhcapital,skipped,2026-11-30,not a retail broker (asset manager / investment bank)
+https://www.lynxbroker.com/,,lynxbroker,done,2026-11-30,
+https://chaka.com,,chaka,skipped,2026-11-30,"queue URL redirects to hisa.co, unrelated/changed business"
 https://metadoro.com/,,metadoro,pending,,
 https://acuitytrading.com,,acuitytrading,pending,,
 https://truffle.co.za,,truffle,pending,,
