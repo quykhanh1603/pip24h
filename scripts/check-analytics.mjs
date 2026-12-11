@@ -2,7 +2,7 @@
 // Verify the analytics layers: the Cloudflare Web Analytics (RUM) beacon and Google Analytics 4.
 //
 //   node scripts/check-analytics.mjs                 Check the local build (dist/) — runs after `npm run build`.
-//   node scripts/check-analytics.mjs --live          Check https://pip24h.com/{en,ja}/ after a Pages deploy.
+//   node scripts/check-analytics.mjs --live          Check https://reviewnest.party/{en,ja}/ after a Pages deploy.
 //   node scripts/check-analytics.mjs --live <url…>   Check specific URLs.
 //
 // The beacon is injected by Cloudflare Pages *at the edge*, never by Astro, so `/go/<slug>/`
@@ -33,7 +33,7 @@ const GA_AFFILIATE_EVENT = /['"]affiliate_click['"]/i;
 const args = process.argv.slice(2);
 const live = args.includes('--live');
 const urls = args.filter((a) => !a.startsWith('--'));
-if (live && urls.length === 0) urls.push('https://pip24h.com/en/', 'https://pip24h.com/ja/');
+if (live && urls.length === 0) urls.push('https://reviewnest.party/en/', 'https://reviewnest.party/ja/');
 
 /** Walk a directory and return every .html file. */
 function htmlFiles(dir) {

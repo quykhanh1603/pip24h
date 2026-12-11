@@ -4,4 +4,4 @@ Disallow: /admin/
 Disallow: /go/
 Disallow: /publish/
 
-Sitemap: https://pip24h.com/sitemap-index.xml
+Sitemap: https://reviewnest.party/sitemap-index.xml

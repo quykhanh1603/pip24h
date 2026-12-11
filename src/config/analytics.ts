@@ -11,8 +11,9 @@
 // GA4 property "PIP24H → Buy Smart Reviews" (accounts/405935278, properties/551494296).
 // Stream layout:
 //   properties/551494296/dataStreams/15495673643  → https://buysmartreviews.store/  G-T71RG8W1J3
-//   properties/551494296/dataStreams/16228640027  → https://pip24h.com              G-N0XRLVLWXB
-// This site reports through the pip24h.com stream; both live in one property, so GA4 separates
+//   properties/551494296/dataStreams/16228640027  → https://reviewnest.party        G-N0XRLVLWXB
+//                                                   (stream was created for pip24h.com; update its URL in GA4)
+// This site reports through the reviewnest.party stream; both live in one property, so GA4 separates
 // them by the built-in `Hostname` (or `Stream name`) dimension.
 const DEFAULT_GA_ID = 'G-N0XRLVLWXB';
 

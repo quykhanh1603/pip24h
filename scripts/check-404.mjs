@@ -2,7 +2,7 @@
 // Verify that unknown URLs answer with a real HTTP 404 instead of a soft 404 (HTTP 200).
 //
 //   node scripts/check-404.mjs           Check the local build (runs after `npm run build`).
-//   node scripts/check-404.mjs --live    Request random unknown paths on https://pip24h.com.
+//   node scripts/check-404.mjs --live    Request random unknown paths on https://reviewnest.party.
 //
 // Cloudflare Pages serves `/404.html` — with a 404 status — for any request that matches no
 // asset and no `_redirects` rule, but only when that file exists in the output directory.
@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const DIST = join(ROOT, 'dist');
-const BASE = 'https://pip24h.com';
+const BASE = 'https://reviewnest.party';
 // The 404 page marks its content so this check cannot be fooled by the homepage being served.
 const MARKER = /id="not-found"/i;
 const NOINDEX = /<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i;

@@ -62,7 +62,7 @@ for (const lang of ['en', 'ja']) {
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://pip24h.com',
+  site: 'https://reviewnest.party',
 
   i18n: {
     locales: ['en', 'ja'],
