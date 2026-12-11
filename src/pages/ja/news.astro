@@ -26,6 +26,10 @@ import Layout from '../../layouts/Layout.astro';
 	const LOCALE = 'ja-JP';
 	const DAY_FORMAT: Intl.DateTimeFormatOptions = { weekday: 'long', month: 'long', day: 'numeric' };
 	const TODAY_LABEL = '今日';
+	const EARLIER_LABEL = '今週のこれまでのイベント';
+	const NO_EVENTS_TODAY = '今日のイベントはありません。';
+	const WEEK_DONE = '今週のイベントはすべて終了しました。来週のカレンダーは公開され次第、こちらに表示されます。';
+	const countLabel = (n: number) => `（${n}件）`;
 
 	type CalendarEvent = {
 		title: string;
@@ -60,6 +64,9 @@ import Layout from '../../layouts/Layout.astro';
 		'dark:border-slate-700'
 	];
 
+	// Local midnight of the visitor's day that contains d: a numeric day key that can be compared and sorted.
+	const dayStart = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+
 	let allEvents: CalendarEvent[] = [];
 	let currentFilter = 'all';
 
@@ -72,59 +79,91 @@ import Layout from '../../layouts/Layout.astro';
 			return;
 		}
 
-		const now = Date.now();
-		const todayKey = new Date().toLocaleDateString(LOCALE, DAY_FORMAT);
-		const groups = new Map<string, CalendarEvent[]>();
+		const nowDate = new Date();
+		const now = nowDate.getTime();
+		const todayStart = dayStart(nowDate);
+		const groups = new Map<number, CalendarEvent[]>();
 		for (const ev of filtered) {
-			const d = new Date(ev.date);
-			const key = d.toLocaleDateString(LOCALE, DAY_FORMAT);
+			const key = dayStart(new Date(ev.date));
 			if (!groups.has(key)) groups.set(key, []);
 			groups.get(key)!.push(ev);
 		}
+		// Today is always shown, even with no rows (weekend, or the current filter has nothing today).
+		if (!groups.has(todayStart)) groups.set(todayStart, []);
 
-		root.innerHTML = [...groups.entries()]
-			.map(([day, events]) => {
-				const isToday = day === todayKey;
-				const rows = events
-					.map((ev) => {
-						const d = new Date(ev.date);
-						const time = d.toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit', hour12: false });
-						const impactClass = impactStyles[ev.impact] ?? impactStyles.Low;
-						const isPast = d.getTime() < now;
-						return `
-							<tr class="border-t border-slate-100 dark:border-slate-800${isPast ? ' opacity-50' : ''}">
-								<td class="px-3 py-2.5 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">${time}</td>
-								<td class="px-3 py-2.5"><span class="rounded bg-brand-blue-light px-1.5 py-0.5 text-xs font-semibold text-brand-blue dark:bg-brand-blue/10 dark:text-sky-300">${ev.country}</span></td>
-								<td class="px-3 py-2.5 text-sm font-medium text-slate-800 dark:text-slate-100">${ev.title}</td>
-								<td class="px-3 py-2.5"><span class="rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap ${impactClass}">${impactLabels[ev.impact] ?? (ev.impact || '—')}</span></td>
-								<td class="px-3 py-2.5 text-sm text-slate-600 dark:text-slate-400 whitespace-nowrap">${ev.forecast || '—'}</td>
-								<td class="px-3 py-2.5 text-sm text-slate-600 dark:text-slate-400 whitespace-nowrap">${ev.previous || '—'}</td>
-							</tr>`;
-					})
-					.join('');
+		// Order: today first, then the upcoming days, then the finished days (nearest first) in a collapsed block.
+		const days = [...groups.keys()].sort((a, b) => a - b);
+		const upcoming = days.filter((k) => k > todayStart);
+		const past = days.filter((k) => k < todayStart).reverse();
+
+		const renderDay = (key: number): string => {
+			const events = groups.get(key)!;
+			const isToday = key === todayStart;
+			const day = new Date(key).toLocaleDateString(LOCALE, DAY_FORMAT);
+			const heading = `<h2 class="flex items-center gap-2 text-sm font-bold text-brand-navy dark:text-white">${day}${
+				isToday ? `<span class="rounded-full bg-brand-blue px-2 py-0.5 text-[11px] font-semibold text-white">${TODAY_LABEL}</span>` : ''
+			}</h2>`;
+			if (events.length === 0) {
+				const note = currentFilter === 'all' && upcoming.length === 0 ? WEEK_DONE : NO_EVENTS_TODAY;
 				return `
-					<section${isToday ? ' id="calendar-today"' : ''} class="mt-8 first:mt-0 scroll-mt-24">
-						<h2 class="flex items-center gap-2 text-sm font-bold text-brand-navy dark:text-white">${day}${
-							isToday ? `<span class="rounded-full bg-brand-blue px-2 py-0.5 text-[11px] font-semibold text-white">${TODAY_LABEL}</span>` : ''
-						}</h2>
-						<div class="mt-3 overflow-x-auto rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-							<table class="w-full min-w-[640px] text-left">
-								<thead class="bg-slate-50 text-xs text-slate-500 dark:bg-slate-950 dark:text-slate-400">
-									<tr>
-										<th class="px-3 py-2 font-semibold">時刻</th>
-										<th class="px-3 py-2 font-semibold">通貨</th>
-										<th class="px-3 py-2 font-semibold">イベント</th>
-										<th class="px-3 py-2 font-semibold">重要度</th>
-										<th class="px-3 py-2 font-semibold">予想</th>
-										<th class="px-3 py-2 font-semibold">前回</th>
-									</tr>
-								</thead>
-								<tbody>${rows}</tbody>
-							</table>
-						</div>
+					<section id="calendar-today" class="mt-8 first:mt-0 scroll-mt-24">
+						${heading}
+						<p class="mt-3 text-sm text-slate-500 dark:text-slate-400">${note}</p>
 					</section>`;
-			})
-			.join('');
+			}
+			const rows = events
+				.map((ev) => {
+					const d = new Date(ev.date);
+					const time = d.toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit', hour12: false });
+					const impactClass = impactStyles[ev.impact] ?? impactStyles.Low;
+					const isPast = d.getTime() < now;
+					return `
+						<tr class="border-t border-slate-100 dark:border-slate-800${isPast ? ' opacity-50' : ''}">
+							<td class="px-3 py-2.5 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">${time}</td>
+							<td class="px-3 py-2.5"><span class="rounded bg-brand-blue-light px-1.5 py-0.5 text-xs font-semibold text-brand-blue dark:bg-brand-blue/10 dark:text-sky-300">${ev.country}</span></td>
+							<td class="px-3 py-2.5 text-sm font-medium text-slate-800 dark:text-slate-100">${ev.title}</td>
+							<td class="px-3 py-2.5"><span class="rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap ${impactClass}">${impactLabels[ev.impact] ?? (ev.impact || '—')}</span></td>
+							<td class="px-3 py-2.5 text-sm text-slate-600 dark:text-slate-400 whitespace-nowrap">${ev.forecast || '—'}</td>
+							<td class="px-3 py-2.5 text-sm text-slate-600 dark:text-slate-400 whitespace-nowrap">${ev.previous || '—'}</td>
+						</tr>`;
+				})
+				.join('');
+			return `
+				<section${isToday ? ' id="calendar-today"' : ''} class="mt-8 first:mt-0 scroll-mt-24">
+					${heading}
+					<div class="mt-3 overflow-x-auto rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+						<table class="w-full min-w-[640px] text-left">
+							<thead class="bg-slate-50 text-xs text-slate-500 dark:bg-slate-950 dark:text-slate-400">
+								<tr>
+									<th class="px-3 py-2 font-semibold">時刻</th>
+									<th class="px-3 py-2 font-semibold">通貨</th>
+									<th class="px-3 py-2 font-semibold">イベント</th>
+									<th class="px-3 py-2 font-semibold">重要度</th>
+									<th class="px-3 py-2 font-semibold">予想</th>
+									<th class="px-3 py-2 font-semibold">前回</th>
+								</tr>
+							</thead>
+							<tbody>${rows}</tbody>
+						</table>
+					</div>
+				</section>`;
+		};
+
+		// Finished days only carry forecast and previous values (the feed has no actuals), so fold them behind one click.
+		const pastCount = past.reduce((n, k) => n + groups.get(k)!.length, 0);
+		// Keep the fold open across filter changes, and open it by default once nothing is left ahead (weekend).
+		const wasOpen = root.querySelector<HTMLDetailsElement>('#calendar-earlier')?.open ?? false;
+		const foldOpen = wasOpen || upcoming.length === 0;
+		const pastHtml =
+			past.length === 0
+				? ''
+				: `
+			<details id="calendar-earlier" class="mt-8"${foldOpen ? ' open' : ''}>
+				<summary class="cursor-pointer text-sm font-bold text-brand-navy dark:text-white">${EARLIER_LABEL}<span class="font-normal text-slate-500 dark:text-slate-400">${countLabel(pastCount)}</span></summary>
+				${past.map(renderDay).join('')}
+			</details>`;
+
+		root.innerHTML = [todayStart, ...upcoming].map(renderDay).join('') + pastHtml;
 	}
 
 	async function loadCalendar() {
@@ -135,7 +174,6 @@ import Layout from '../../layouts/Layout.astro';
 			allEvents = await res.json();
 			allEvents.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
 			render();
-			document.getElementById('calendar-today')?.scrollIntoView({ block: 'start' });
 		} catch {
 			if (status) status.textContent = '現在、経済カレンダーを読み込めません。しばらくしてからもう一度お試しください。';
 		}
