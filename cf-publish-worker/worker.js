@@ -2,12 +2,7 @@ const REPO = 'quykhanh1603/pip24h';
 const BRANCH = 'master';
 const GITHUB_API = 'https://api.github.com';
 
-const DEFAULT_ALLOWED_ORIGINS = [
-	'https://reviewnest.party',
-	'https://www.reviewnest.party',
-	'https://pip24h.com',
-	'https://www.pip24h.com'
-];
+const DEFAULT_ALLOWED_ORIGINS = ['https://reviewnest.party', 'https://www.reviewnest.party'];
 
 const LIMITS = {
 	maxRequestBytes: 3 * 1024 * 1024,

@@ -10,17 +10,11 @@
  *
  * Optional vars (wrangler.toml [vars] or dashboard):
  *   ALLOWED_ORIGINS  comma separated origins allowed to receive the token
- *                    (default: https://reviewnest.party, https://www.reviewnest.party,
- *                     plus the old https://pip24h.com origins while it still redirects here)
+ *                    (default: https://reviewnest.party, https://www.reviewnest.party)
  *   OAUTH_SCOPE      defaults to "repo,user"
  */
 
-const DEFAULT_ALLOWED_ORIGINS = [
-	'https://reviewnest.party',
-	'https://www.reviewnest.party',
-	'https://pip24h.com',
-	'https://www.pip24h.com'
-];
+const DEFAULT_ALLOWED_ORIGINS = ['https://reviewnest.party', 'https://www.reviewnest.party'];
 
 function getAllowedOrigins(env) {
 	const raw = typeof env.ALLOWED_ORIGINS === 'string' ? env.ALLOWED_ORIGINS : '';
