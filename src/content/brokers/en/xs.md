@@ -55,7 +55,7 @@ pros:
   - "MT4, MT5 and a proprietary app"
 cons:
   - "Leverage up to 1:2000 is offered through offshore entities and carries high risk"
-  - "Licences were taken from the broker's own site and not confirmed on regulator registers by Pip24h"
+  - "Licences were taken from the broker's own site and not confirmed on regulator registers by ReviewNest"
   - "Pro and Elite accounts require $500"
 sources:
   - "https://www.xs.com/en/company/regulations/"

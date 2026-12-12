@@ -77,7 +77,7 @@ unless it doesn't read as the brand (e.g. `forex` for FOREX.com → `forexcom`, 
 a new slug must be lowercase, unique and not already in `src/content/brokers/en/`.
 
 - `en.body`: 200–400 words of neutral, factual Markdown with `##` headings: regulation and safety,
-  trading conditions, platforms, who it suits. Do **not** claim Pip24h opened an account or tested anything.
+  trading conditions, platforms, who it suits. Do **not** claim ReviewNest opened an account or tested anything.
 - `ja`: natural Japanese written for Japanese readers, same facts, no added claims. Localise `minDeposit` /
   `maxLeverage` wording if helpful (e.g. "最大500倍").
 - `summary`: one sentence. `pros` / `cons`: 2–4 items each, each backed by the facts above.

@@ -1,7 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { getRegulator, matchRegulator, type Regulator, type Tier } from './regulators';
 
-// Pip24h Score — a transparent 0–10 broker score built from five indexes.
+// ReviewNest Score — a transparent 0–10 broker score built from five indexes.
 // The formula is published on /[lang]/methodology/; keep that page in sync when changing anything here.
 // Affiliate status is deliberately NOT an input.
 

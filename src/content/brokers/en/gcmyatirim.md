@@ -25,7 +25,7 @@ pros:
   - "Covers forex, VİOP (Turkish derivatives), stocks and options in one place"
 cons:
   - "Leverage is capped at 1:10 under Turkish rules, far below offshore brokers"
-  - "The SPK licence is not in the regulator list used by Pip24h and we could not check it on an official SPK register"
+  - "The SPK licence is not in the regulator list used by ReviewNest and we could not check it on an official SPK register"
   - "Minimum funding is not clearly stated; pages mention a demo-to-live transfer of 50,000 TL or equivalent"
   - "Website and materials are primarily in Turkish"
 sources:

@@ -59,7 +59,7 @@ const currentPath = Astro.url.pathname;
 
 const footerText = {
 	ja: {
-		mission: 'Pip24hは、実口座での検証にもとづく独立したレビューを通じて、信頼できるFX・暗号資産ブローカー選びをサポートします。',
+		mission: 'ReviewNestは、実口座での検証にもとづく独立したレビューを通じて、信頼できるFX・暗号資産ブローカー選びをサポートします。',
 		quickLinks: 'クイックリンク',
 		topBrokers: 'トップブローカー',
 		legal: '法的情報',
@@ -72,7 +72,7 @@ const footerText = {
 		rights: '無断転載を禁じます。'
 	},
 	en: {
-		mission: 'Pip24h helps traders choose trustworthy forex and crypto brokers through independent, real-account-tested reviews.',
+		mission: 'ReviewNest helps traders choose trustworthy forex and crypto brokers through independent, real-account-tested reviews.',
 		quickLinks: 'Quick Links',
 		topBrokers: 'Top Brokers',
 		legal: 'Legal',
@@ -114,10 +114,11 @@ const topBrokers = [...brokers]
 			set:html={JSON.stringify({
 				'@context': 'https://schema.org',
 				'@type': 'Organization',
-				name: 'Pip24h',
+				name: 'ReviewNest',
 				url: 'https://reviewnest.party',
 				logo: 'https://reviewnest.party/images/logo.png',
-				sameAs: socialLinks.map((s) => s.href)
+				email: 'contact@reviewnest.party',
+				...(socialLinks.length > 0 ? { sameAs: socialLinks.map((s) => s.href) } : {})
 			})}
 		/>
 		<script is:inline>
@@ -132,7 +133,7 @@ const topBrokers = [...brokers]
 		<header class="sticky top-0 z-40 bg-brand-navy dark:border-b dark:border-slate-800 dark:bg-slate-950">
 			<div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
 				<a href={`/${lang}/`} class="flex items-center">
-					<img src="/images/logo.png" alt="Pip24h" class="h-11 w-auto sm:h-12" />
+					<img src="/images/logo.png" alt="ReviewNest" class="h-11 w-auto sm:h-12" />
 				</a>
 				<nav class="flex flex-wrap items-center gap-1 text-sm font-medium text-slate-300">
 					{navItems.map((item) => {
@@ -184,7 +185,7 @@ const topBrokers = [...brokers]
 			<div class="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-12 sm:grid-cols-4">
 				<div class="col-span-2 sm:col-span-1">
 					<a href={`/${lang}/`} class="inline-block">
-						<img src="/images/logo.png" alt="Pip24h" class="h-14 w-auto" />
+						<img src="/images/logo.png" alt="ReviewNest" class="h-14 w-auto" />
 					</a>
 					<p class="mt-3 text-sm text-slate-500 dark:text-slate-400">{footerText.mission}</p>
 					<SocialLinks />
@@ -233,7 +234,7 @@ const topBrokers = [...brokers]
 			<div class="border-t border-slate-200 px-4 py-6 text-center text-xs text-slate-400 dark:border-slate-800 dark:text-slate-500">
 				<p>{footerText.risk}</p>
 				<p class="mt-1">{footerText.affiliate}</p>
-				<p class="mt-3">&copy; {new Date().getFullYear()} Pip24h. {footerText.rights}</p>
+				<p class="mt-3">&copy; {new Date().getFullYear()} ReviewNest. {footerText.rights}</p>
 			</div>
 		</footer>
 		<script is:inline>

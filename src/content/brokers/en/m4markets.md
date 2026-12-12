@@ -55,7 +55,7 @@ updatedDate: 2026-11-17
 
 ## Regulation and safety
 
-M4Markets is a co-brand shared by several group entities. Harindale Ltd holds CySEC licence 301/16 (an EU investment firm, trade name M4Markets, on the CySEC register since 27 April 2016). Oryx Finance Ltd is listed on the DFSA public register under reference F007051, authorised for dealing and arranging deals in futures with retail clients. Trinota Markets (Global) Limited is listed by the Seychelles FSA as a securities dealer (licence SD035 per the broker). A Seychelles licence is considered offshore and offers less investor protection than the CySEC or DFSA entities. Pip24h checked these registers on 2026-11-17.
+M4Markets is a co-brand shared by several group entities. Harindale Ltd holds CySEC licence 301/16 (an EU investment firm, trade name M4Markets, on the CySEC register since 27 April 2016). Oryx Finance Ltd is listed on the DFSA public register under reference F007051, authorised for dealing and arranging deals in futures with retail clients. Trinota Markets (Global) Limited is listed by the Seychelles FSA as a securities dealer (licence SD035 per the broker). A Seychelles licence is considered offshore and offers less investor protection than the CySEC or DFSA entities. ReviewNest checked these registers on 2026-11-17.
 
 ## Trading conditions
 

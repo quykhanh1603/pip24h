@@ -14,7 +14,7 @@ const indexKeys = Object.keys(weights) as IndexKey[];
 const statuses: LicenseStatus[] = ['verified', 'unverified', 'revoked', 'clone-warning'];
 ---
 
-<Layout lang={lang} title={`${m.title} — Pip24h`} description={m.description}>
+<Layout lang={lang} title={m.title} description={m.description}>
 	<div class="mx-auto max-w-3xl">
 		<h1 class="text-2xl font-bold text-brand-navy dark:text-white">{m.title}</h1>
 		<p class="mt-3 text-slate-600 dark:text-slate-400">{m.intro}</p>

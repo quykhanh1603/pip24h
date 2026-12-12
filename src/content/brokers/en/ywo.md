@@ -49,7 +49,7 @@ updatedDate: 2026-11-16
 
 ## Regulation and safety
 
-YWO's Licenses & Regulations page names three entities: YWO (MU) Ltd, licensed by the Mauritius Financial Services Commission under GB25205550; YWO (PTY) Ltd, an authorised financial services provider with South Africa's FSCA under FSP 54357; and YWO (CM) Ltd, licensed by the Mwali International Services Authority of the Comoros under BFX2025026. Third-party sources corroborate the numbers and a press release reports the Mauritius licence was granted in early 2026. Pip24h could not open the FSCA, FSC or MISA registers during this research (the FSC site blocked access on 2026-11-16), so all three licences are marked unverified. None of the entities serves residents of the EU, UK, US, Canada or Australia, and the South African entity excludes South African residents.
+YWO's Licenses & Regulations page names three entities: YWO (MU) Ltd, licensed by the Mauritius Financial Services Commission under GB25205550; YWO (PTY) Ltd, an authorised financial services provider with South Africa's FSCA under FSP 54357; and YWO (CM) Ltd, licensed by the Mwali International Services Authority of the Comoros under BFX2025026. Third-party sources corroborate the numbers and a press release reports the Mauritius licence was granted in early 2026. ReviewNest could not open the FSCA, FSC or MISA registers during this research (the FSC site blocked access on 2026-11-16), so all three licences are marked unverified. None of the entities serves residents of the EU, UK, US, Canada or Australia, and the South African entity excludes South African residents.
 
 ## Trading conditions
 

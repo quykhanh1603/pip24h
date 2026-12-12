@@ -36,7 +36,7 @@ updatedDate: 2026-11-06
 
 ## Regulation and safety
 
-FOREXimf is the website of PT International Mitra Futures, based in Bandung, Indonesia. Its regulation page lists a BAPPEBTI business licence (No. 736/BAPPEBTI/SI/6/2005), membership of the Jakarta Futures Exchange (JFX), the Indonesia Commodity and Derivatives Exchange (ICDX), and the Indonesian clearing houses KBI and ICH. It also lists an OJK in-principle approval (S-227/PM.02/2025) and a Bank Indonesia permit dated August 2025. The page itself describes the OJK item as an in-principle approval rather than a final licence. These numbers are as stated by the broker; Pip24h has not confirmed them on the official registers.
+FOREXimf is the website of PT International Mitra Futures, based in Bandung, Indonesia. Its regulation page lists a BAPPEBTI business licence (No. 736/BAPPEBTI/SI/6/2005), membership of the Jakarta Futures Exchange (JFX), the Indonesia Commodity and Derivatives Exchange (ICDX), and the Indonesian clearing houses KBI and ICH. It also lists an OJK in-principle approval (S-227/PM.02/2025) and a Bank Indonesia permit dated August 2025. The page itself describes the OJK item as an in-principle approval rather than a final licence. These numbers are as stated by the broker; ReviewNest has not confirmed them on the official registers.
 
 ## Trading conditions
 

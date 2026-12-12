@@ -38,7 +38,7 @@ const brokers = defineCollection({
           })
         )
         .optional(),
-      // Manual 0–10 overrides for individual Pip24h Score indexes (see src/data/broker-score.ts).
+      // Manual 0–10 overrides for individual ReviewNest Score indexes (see src/data/broker-score.ts).
       scoreOverrides: z
         .object({
           regulation: z.number().min(0).max(10).optional(),

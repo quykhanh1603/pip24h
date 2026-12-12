@@ -4,9 +4,9 @@ export type { Lang };
 
 export const brokerText = {
 	en: {
-		reviewTitle: (name: string) => `${name} Review 2026 — Licences, Score & Fees | Pip24h`,
+		reviewTitle: (name: string) => `${name} Review 2026 — Licences, Score & Fees | ReviewNest`,
 		open: (name: string) => `Open account at ${name}`,
-		score: 'Pip24h Score',
+		score: 'ReviewNest Score',
 		editorialRating: 'Editorial rating',
 		band: { excellent: 'Excellent', good: 'Good', average: 'Average', weak: 'Weak' },
 		indexes: {
@@ -32,8 +32,8 @@ export const brokerText = {
 			'clone-warning': 'Clone warning'
 		},
 		statusHint: {
-			verified: 'Checked by Pip24h on the official register',
-			unverified: 'Declared by the broker, not yet checked by Pip24h on the register',
+			verified: 'Checked by ReviewNest on the official register',
+			unverified: 'Declared by the broker, not yet checked by ReviewNest on the register',
 			revoked: 'The regulator has revoked or suspended this licence',
 			'clone-warning': 'The regulator has warned about a firm impersonating this licence holder'
 		},
@@ -69,10 +69,10 @@ export const brokerText = {
 		back: '← All broker reviews',
 		risk: 'Trading forex and CFDs on leverage carries a high risk of losing money. Licence data is provided for information only — always confirm it on the regulator’s own register before depositing.',
 		methodology: {
-			title: 'How the Pip24h Score Works',
-			description: 'The transparent formula behind the Pip24h broker score: five indexes, published weights and licence verification.',
+			title: 'How the ReviewNest Score Works',
+			description: 'The transparent formula behind the ReviewNest broker score: five indexes, published weights and licence verification.',
 			intro:
-				'Every broker on Pip24h gets a score from 0 to 10, calculated automatically from five indexes. The formula is the same for every broker and is published in full below.',
+				'Every broker on ReviewNest gets a score from 0 to 10, calculated automatically from five indexes. The formula is the same for every broker and is published in full below.',
 			independence:
 				'Whether a broker pays us an affiliate commission is not an input to the score. Brokers cannot pay to change their score.',
 			weight: 'Weight',
@@ -108,9 +108,9 @@ export const brokerText = {
 		}
 	},
 	ja: {
-		reviewTitle: (name: string) => `${name}の評判・金融ライセンス・スコア【2026年】 — Pip24h`,
+		reviewTitle: (name: string) => `${name}の評判・金融ライセンス・スコア【2026年】 — ReviewNest`,
 		open: (name: string) => `${name}で口座開設`,
-		score: 'Pip24hスコア',
+		score: 'ReviewNestスコア',
 		editorialRating: '編集部評価',
 		band: { excellent: '非常に良い', good: '良い', average: '普通', weak: '注意' },
 		indexes: {
@@ -136,8 +136,8 @@ export const brokerText = {
 			'clone-warning': 'クローン警告'
 		},
 		statusHint: {
-			verified: 'Pip24hが公式登録簿で確認済み',
-			unverified: 'ブローカーの申告による情報で、Pip24hによる登録簿の確認はまだです',
+			verified: 'ReviewNestが公式登録簿で確認済み',
+			unverified: 'ブローカーの申告による情報で、ReviewNestによる登録簿の確認はまだです',
 			revoked: '規制当局がこのライセンスを取り消し、または停止しています',
 			'clone-warning': 'このライセンス保有者を装う業者について、規制当局が警告を出しています'
 		},
@@ -173,15 +173,15 @@ export const brokerText = {
 		back: '← ブローカーレビュー一覧',
 		risk: 'レバレッジを用いたFX・CFD取引には、元本を失う高いリスクがあります。ライセンス情報は参考情報です。入金前に、必ず規制当局の公式登録簿でご確認ください。',
 		methodology: {
-			title: 'Pip24hスコアの算出方法',
-			description: 'Pip24hのブローカースコアの算出式を公開しています。5つの指標、公開された配点、ライセンスの確認方法。',
+			title: 'ReviewNestスコアの算出方法',
+			description: 'ReviewNestのブローカースコアの算出式を公開しています。5つの指標、公開された配点、ライセンスの確認方法。',
 			intro:
-				'Pip24hに掲載しているすべてのブローカーには、5つの指標から自動計算される0〜10のスコアがついています。計算式は全ブローカー共通で、以下にすべて公開しています。',
+				'ReviewNestに掲載しているすべてのブローカーには、5つの指標から自動計算される0〜10のスコアがついています。計算式は全ブローカー共通で、以下にすべて公開しています。',
 			independence:
 				'ブローカーから当サイトにアフィリエイト報酬が支払われるかどうかは、スコアに一切影響しません。ブローカーがお金を払ってスコアを変えることはできません。',
 			weight: '配点',
 			details: {
-				regulation: '規制当局ごとの点数：トップティア5点、信頼性高3.5点、オフショア1.5点（上限10点）。Pip24hが公式登録簿で確認したライセンスは満点、ブローカーの申告のみのライセンスは85%、取消やクローン警告のあるライセンスは0点として計算します。同じ規制当局のライセンスが複数あっても1つとして数えます。当サイトの一覧にない機関への登録（暗号資産のVASP登録など）は、まとめて1点とします。',
+				regulation: '規制当局ごとの点数：トップティア5点、信頼性高3.5点、オフショア1.5点（上限10点）。ReviewNestが公式登録簿で確認したライセンスは満点、ブローカーの申告のみのライセンスは85%、取消やクローン警告のあるライセンスは0点として計算します。同じ規制当局のライセンスが複数あっても1つとして数えます。当サイトの一覧にない機関への登録（暗号資産のVASP登録など）は、まとめて1点とします。',
 				business: '運営年数：2点＋設立からの年数×0.4点（25年以上で10点）。設立年が不明な場合は3点。',
 				costs: '公表されている最小スプレッド。FX：0.2pips以下＝9点、0.5以下＝8点、0.9以下＝7点、1.5以下＝5点、それ以上＝3点。暗号資産取引所は最小取引手数料：0.02%以下＝9点、0.05%以下＝8点、0.1%以下＝7点、それ以上＝5点。',
 				platforms: '基本2点＋MetaTrader 4、MetaTrader 5、cTrader、TradingViewが各2点＋その他のプラットフォームが各1点（最大3点）。暗号資産取引所は4点＋プラットフォームごとに2点。',

@@ -9,7 +9,7 @@ const { variant = 'icons' } = Astro.props;
 ---
 
 {
-	variant === 'icons' ? (
+	socialLinks.length === 0 ? null : variant === 'icons' ? (
 		<ul class="mt-4 flex items-center gap-2">
 			{socialLinks.map((s) => (
 				<li>

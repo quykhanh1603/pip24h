@@ -37,7 +37,7 @@ updatedDate: 2026-11-16
 
 ## Regulation and safety
 
-HSB Investasi is the trading name of PT Handal Semesta Berjangka, a Jakarta-based futures broker that says it started operating in 2018. Its legal page lists BAPPEBTI (Indonesia's commodity futures trading regulator) licence numbers including 001/BAPPEBTI/SI/05/2018, together with Bank Indonesia and OJK references and memberships of the ICDX exchange and the Indonesia Clearing House. The broker also states that client money sits in segregated accounts at banks approved by BAPPEBTI. These details come from the broker's own site; Pip24h could not retrieve the regulator's register to confirm them, so the licences are marked unverified.
+HSB Investasi is the trading name of PT Handal Semesta Berjangka, a Jakarta-based futures broker that says it started operating in 2018. Its legal page lists BAPPEBTI (Indonesia's commodity futures trading regulator) licence numbers including 001/BAPPEBTI/SI/05/2018, together with Bank Indonesia and OJK references and memberships of the ICDX exchange and the Indonesia Clearing House. The broker also states that client money sits in segregated accounts at banks approved by BAPPEBTI. These details come from the broker's own site; ReviewNest could not retrieve the regulator's register to confirm them, so the licences are marked unverified.
 
 ## Trading conditions
 

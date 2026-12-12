@@ -39,7 +39,7 @@ updatedDate: 2026-11-16
 
 ## Regulation and safety
 
-RaiseFX's website states that Raise Global SA (Pty) Ltd (company number 2018/616118/07) is an authorised Financial Service Provider regulated by South Africa's Financial Sector Conduct Authority under licence 50506, with offices in Sandton, Johannesburg. The legal documents page includes FSCA-related policies such as a FAIS upfront disclosure. Pip24h could not open the FSCA's register during this research on 2026-11-16, so the licence is marked unverified; a secondary data site also reports the same number and an October 2020 start date but is not a primary source. The site excludes residents of the EU, USA, Singapore, Australia, North Korea and certain other regions.
+RaiseFX's website states that Raise Global SA (Pty) Ltd (company number 2018/616118/07) is an authorised Financial Service Provider regulated by South Africa's Financial Sector Conduct Authority under licence 50506, with offices in Sandton, Johannesburg. The legal documents page includes FSCA-related policies such as a FAIS upfront disclosure. ReviewNest could not open the FSCA's register during this research on 2026-11-16, so the licence is marked unverified; a secondary data site also reports the same number and an October 2020 start date but is not a primary source. The site excludes residents of the EU, USA, Singapore, Australia, North Korea and certain other regions.
 
 ## Trading conditions
 

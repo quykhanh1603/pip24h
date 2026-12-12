@@ -1,4 +1,4 @@
-// Financial regulators used by the Pip24h Score and the regulator directory.
+// Financial regulators used by the ReviewNest Score and the regulator directory.
 // Tier drives the Regulation index (see broker-score.ts):
 //   1 = top-tier (strict capital rules, client-money segregation, compensation scheme)
 //   2 = strong (MiFID / onshore regulators with solid enforcement)
